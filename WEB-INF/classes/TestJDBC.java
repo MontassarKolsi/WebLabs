@@ -33,6 +33,23 @@ public class TestJDBC {
                         System.out.println(id + " | " + name + " | " + section + " | " + grade);
                     }
                 }
+		// 6. Filter students belonging to section GL
+		System.out.println("\n=== GL STUDENTS ===");
+		String sql = "SELECT * FROM students WHERE section = ?";
+		try (PreparedStatement ps = con.prepareStatement(sql)) {
+		    // Set the first parameter
+		    ps.setString(1, "GL");
+		    // Execute query
+		    try (ResultSet rs = ps.executeQuery()) {
+		        while (rs.next()) {
+		        	int id = rs.getInt("id");
+            			String name = rs.getString("name");
+            			String section = rs.getString("section");
+          			double grade = rs.getDouble("grade");
+		            	System.out.println(id + " | " + name + " | " + section + " | " + grade);
+        		}
+    		    }
+		}
             }
         } catch (IOException | SQLException | ClassNotFoundException e) {
             e.printStackTrace();
