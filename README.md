@@ -14,3 +14,10 @@ Contents
 3.2 Creating Model 
 3.3 Creating Controller 
 3.4 Creating Views 
+
+
+Lab2:
+.env:
+DB_URL=jdbc:mysql://localhost:[Port]/[DB_Name]
+DB_USER=...
+DB_PASSWORD=...
