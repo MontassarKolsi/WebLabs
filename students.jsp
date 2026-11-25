@@ -45,5 +45,37 @@
 
     <p>${message}</p>
 
+    <!-- 5. Dynamic MVC -->
+    <h1>Students From DataBase</h1>
+
+    <c:if test="${empty students}">
+        <p>No students found.</p>
+    </c:if>
+
+    <c:if test="${not empty students}">
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Section</th>
+                <th>Grade</th>
+            </tr>
+
+            <c:forEach var="student" items="${students}">
+
+                <tr>
+                    <td><c:out value="${student.id}"/></td>
+                    <td><c:out value="${student.name}"/></td>
+                    <td><c:out value="${student.section}"/></td>
+                    <td><c:out value="${student.grade}"/></td>
+                </tr>
+
+            </c:forEach>
+
+        </table>
+
+    </c:if>
 </body>
 </html>

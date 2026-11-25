@@ -17,12 +17,12 @@
     </error-page>
 
     <servlet>
-        <servlet-name>StudentsServlet</servlet-name>
-        <jsp-file>/students.jsp</jsp-file>
+	<servlet-name>StudentServlet</servlet-name>
+	<servlet-class>controller.StudentServlet</servlet-class>
     </servlet>
 
     <servlet-mapping>
-        <servlet-name>StudentsServlet</servlet-name>
+        <servlet-name>StudentServlet</servlet-name>
         <url-pattern>/students</url-pattern>
     </servlet-mapping>
 
